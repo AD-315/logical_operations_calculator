@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logical Operations Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .input-group {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .input-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .input-row label {
+            font-weight: 600;
+            margin-right: 20px;
+            min-width: 100px;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .radio-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .radio-option label {
+            cursor: pointer;
+            margin: 0;
+            min-width: auto;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .results {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .results h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .result-item {
+            padding: 12px;
+            background: white;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .result-label {
+            font-weight: 600;
+        }
+        
+        .result-value {
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .result-value.true {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .result-value.false {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .legend {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Logical Operations Calculator</h1>
+        </header>
+        
+        <div class="content">
+            <!-- Input Section -->
+            <div class="section">
+                <h2>Enter Values</h2>
+                <div class="input-group">
+                    <div class="input-row">
+                        <label>Value for A:</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="a-false" name="valueA" value="false" checked>
+                                <label for="a-false">False (0)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="a-true" name="valueA" value="true">
+                                <label for="a-true">True (1)</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="input-row">
+                        <label>Value for B:</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="b-false" name="valueB" value="false" checked>
+                                <label for="b-false">False (0)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="b-true" name="valueB" value="true">
+                                <label for="b-true">True (1)</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" onclick="evaluateOperations()">Evaluate Operations</button>
+                    <button class="btn" onclick="showTruthTable()">Show Truth Table</button>
+                </div>
+            </div>
+            
+            <!-- Results Section -->
+            <div id="results" class="section hidden">
+                <h2>Results</h2>
+                <div class="results">
+                    <div id="results-content"></div>
+                </div>
+            </div>
+            
+            <!-- Truth Table Section -->
+            <div id="truth-table-section" class="section hidden">
+                <h2>Complete Truth Table</h2>
+                <div id="truth-table-container"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Logical Operations Functions
+        function logicalAnd(a, b) {
+            return a && b;
+        }
+        
+        function logicalOr(a, b) {
+            return a || b;
+        }
+        
+        function logicalNot(a) {
+            return !a;
+        }
+        
+        function implication(a, b) {
+            return !a || b;
+        }
+        
+        function biconditional(a, b) {
+            return a === b;
+        }
+        
+        // Evaluate operations based on user input
+        function evaluateOperations() {
+            const a = document.querySelector('input[name="valueA"]:checked').value === 'true';
+            const b = document.querySelector('input[name="valueB"]:checked').value === 'true';
+            
+            // Calculate results
+            const notA = logicalNot(a);
+            const notB = logicalNot(b);
+            const andResult = logicalAnd(a, b);
+            const orResult = logicalOr(a, b);
+            const implResult = implication(a, b);
+            const bicondResult = biconditional(a, b);
+            
+            // Display results
+            let html = '<h3>Input Values:</h3>';
+            html += createResultItem('A', a);
+            html += createResultItem('B', b);
+            
+            html += '<h3 style="margin-top: 20px;">Logical Operations:</h3>';
+            html += createResultItem('NOT A', notA);
+            html += createResultItem('NOT B', notB);
+            html += createResultItem('A AND B (Conjunction)', andResult);
+            html += createResultItem('A OR B (Disjunction)', orResult);
+            html += createResultItem('A → B (Implication)', implResult);
+            html += createResultItem('A ↔ B (Biconditional)', bicondResult);
+            
+            document.getElementById('results-content').innerHTML = html;
+            document.getElementById('results').classList.remove('hidden');
+            document.getElementById('truth-table-section').classList.add('hidden');
+        }
+        
+        // Create result item HTML
+        function createResultItem(label, value) {
+            const valueClass = value ? 'true' : 'false';
+            const valueText = value ? 'True (1)' : 'False (0)';
+            return `
+                <div class="result-item">
+                    <span class="result-label">${label}</span>
+                    <span class="result-value ${valueClass}">${valueText}</span>
+                </div>
+            `;
+        }
+        
+        // Show truth table
+        function showTruthTable() {
+            const combinations = [
+                [false, false],
+                [false, true],
+                [true, false],
+                [true, true]
+            ];
+            
+            let html = '<table>';
+            html += '<thead><tr>';
+            html += '<th>A</th><th>B</th><th>NOT A</th><th>NOT B</th>';
+            html += '<th>A AND B</th><th>A OR B</th><th>A → B</th><th>A ↔ B</th>';
+            html += '</tr></thead><tbody>';
+            
+            combinations.forEach(([a, b]) => {
+                html += '<tr>';
+                html += `<td>${a ? 1 : 0}</td>`;
+                html += `<td>${b ? 1 : 0}</td>`;
+                html += `<td>${logicalNot(a) ? 1 : 0}</td>`;
+                html += `<td>${logicalNot(b) ? 1 : 0}</td>`;
+                html += `<td>${logicalAnd(a, b) ? 1 : 0}</td>`;
+                html += `<td>${logicalOr(a, b) ? 1 : 0}</td>`;
+                html += `<td>${implication(a, b) ? 1 : 0}</td>`;
+                html += `<td>${biconditional(a, b) ? 1 : 0}</td>`;
+                html += '</tr>';
+            });
+            
+            html += '</tbody></table>';
+            
+            html += '<div class="legend">';
+            html += '<strong>Legend:</strong> 0 = False, 1 = True | ';
+            html += '→ = Implication (IF...THEN) | ↔ = Biconditional (IF AND ONLY IF)';
+            html += '</div>';
+            
+            document.getElementById('truth-table-container').innerHTML = html;
+            document.getElementById('truth-table-section').classList.remove('hidden');
+            document.getElementById('results').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
